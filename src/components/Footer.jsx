@@ -3,6 +3,7 @@ import LinkedInIcon from './icons/LinkedInIcon'
 import GitHubIcon from './icons/GitHubIcon'
 import GitLabIcon from './icons/GitLabIcon'
 import TerminalIcon from './icons/TerminalIcon'
+import WaveText from './WaveText'
 
 function Footer() {
   const currentYear = new Date().getFullYear()
@@ -18,7 +19,7 @@ function Footer() {
           aria-label="Email address of Kellie Petersen"
         >
           <EmailIcon />
-          <span>Email</span>
+          <WaveText>Email</WaveText>
         </a>
         <a
           className="footer-contact-link"
@@ -30,7 +31,7 @@ function Footer() {
           aria-label="LinkedIn profile of Kellie Petersen"
         >
           <LinkedInIcon />
-          <span>LinkedIn</span>
+          <WaveText>LinkedIn</WaveText>
         </a>
         <a
           className="footer-contact-link"
@@ -42,7 +43,7 @@ function Footer() {
           aria-label="GitHub profile of Kellie Petersen"
         >
           <GitHubIcon />
-          <span>GitHub</span>
+          <WaveText>GitHub</WaveText>
         </a>
         <a
           className="footer-contact-link"
@@ -54,7 +55,7 @@ function Footer() {
           aria-label="GitLab profile of Kellie Petersen"
         >
           <GitLabIcon />
-          <span>GitLab</span>
+          <WaveText>GitLab</WaveText>
         </a>
         <a
           className="footer-contact-link"
@@ -66,7 +67,7 @@ function Footer() {
           aria-label="kellie.sh, Kellie Petersen's terminal-style website"
         >
           <TerminalIcon />
-          <span>kellie.sh</span>
+          <WaveText>kellie.sh</WaveText>
         </a>
       </div>
       <span className="footer-copyright">
