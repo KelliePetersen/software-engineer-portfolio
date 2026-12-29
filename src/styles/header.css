@@ -11,9 +11,101 @@
 }
 
 .header-logo {
+  display: inline-block;
   font-weight: 900;
   font-size: 1rem;
   letter-spacing: 0.04em;
+  transition: scale 0.1s;
+
+  &:active {
+    scale: 0.9;
+  }
+}
+
+.header-logo-k,
+.header-logo-dot {
+  display: inline-block;
+}
+
+.header-logo-k {
+  transform-origin: 50% 100%;
+}
+
+.header-logo-dot {
+  /* Squash against the baseline, like a ball landing */
+  transform-origin: 50% 85%;
+  transition: color 0.2s;
+}
+
+.header-logo:is(:hover, :focus-visible) {
+  & .header-logo-dot {
+    color: var(--primary);
+    animation: logo-dot-bounce 0.9s infinite;
+  }
+
+  & .header-logo-k {
+    animation: logo-k-impact 0.9s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .header-logo-dot,
+    & .header-logo-k {
+      animation: none;
+    }
+  }
+}
+
+/* One bounce of the full stop, looped: crouch, launch with a stretch, slow at the top, fall with a stretch, squash on
+   landing, settle */
+@keyframes logo-dot-bounce {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    translate: 0 0;
+    scale: 1.25 0.75;
+    animation-timing-function: ease-out;
+  }
+  20% {
+    translate: 0 -0.15em;
+    scale: 0.85 1.2;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  50% {
+    translate: 0 -0.65em;
+    scale: 1 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  80% {
+    translate: 0 -0.1em;
+    scale: 0.85 1.2;
+    animation-timing-function: linear;
+  }
+  86% {
+    translate: 0 0;
+    scale: 1.35 0.7;
+    animation-timing-function: ease-out;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+
+/* The K gives a little as the full stop lands beside it */
+@keyframes logo-k-impact {
+  0%,
+  84% {
+    scale: 1 1;
+  }
+  90% {
+    scale: 1.03 0.94;
+  }
+  100% {
+    scale: 1 1;
+  }
 }
 
 .theme-toggle {

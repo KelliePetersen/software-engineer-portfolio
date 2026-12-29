@@ -5,7 +5,8 @@ function Header({ theme, toggleTheme }) {
   return (
     <header className="header">
       <a className="header-logo" href="/">
-        K.
+        <span className="header-logo-k">K</span>
+        <span className="header-logo-dot">.</span>
       </a>
       <div className="header-actions">
         <button
