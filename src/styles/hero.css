@@ -113,3 +113,66 @@
     margin-right: 0.7rem;
   }
 }
+
+.hero-employment-link {
+  position: relative;
+  isolation: isolate;
+  color: var(--cubiko);
+  transition: text-shadow 0.15s;
+
+  /* The Cubiko logo follows the pointer behind the text, 
+     replacing the cursor (see useCursor) */
+  &::before {
+    content: '';
+    position: absolute;
+    left: var(--cursor-x, 50%);
+    top: var(--cursor-y, 50%);
+    width: 72px;
+    height: 87px;
+    translate: -50% -50%;
+    z-index: -1;
+    background: var(--cubiko);
+    mask: url('../assets/cubiko-logo.svg?inline') center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  @media (pointer: fine) {
+    &:hover {
+      /* A background-coloured outline keeps the blue text legible over the blue logo */
+      text-shadow:
+        1.5px 0 var(--background),
+        -1.5px 0 var(--background),
+        0 1.5px var(--background),
+        0 -1.5px var(--background),
+        1px 1px var(--background),
+        -1px -1px var(--background),
+        1px -1px var(--background),
+        -1px 1px var(--background);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  & svg {
+    position: absolute;
+    left: calc(100% + 0.35em);
+    top: 50%;
+    width: 1.15em;
+    height: 1.15em;
+    translate: -0.25em -50%;
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      translate 0.15s;
+  }
+
+  &:hover svg,
+  &:focus-visible svg {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}

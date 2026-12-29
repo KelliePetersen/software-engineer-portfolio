@@ -1,4 +1,5 @@
 import Contact from './Contact'
+import ExternalLinkIcon from './icons/ExternalLinkIcon'
 import { yearsOfExperience } from '../experience'
 
 function Hero({ onSpawnCircle, onSpawnParenthesis }) {
@@ -35,7 +36,19 @@ function Hero({ onSpawnCircle, onSpawnParenthesis }) {
             Interested in working with talented teams and building high-impact
             products that make a difference.
           </p>
-          <div className="hero-employment">Currently working at Cubiko</div>
+          <div className="hero-employment">
+            Currently working at&nbsp;
+            <a
+              className="hero-employment-link"
+              href="https://www.cubiko.com.au/"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="cubiko"
+            >
+              Cubiko
+              <ExternalLinkIcon />
+            </a>
+          </div>
         </div>
       </div>
       <Contact />

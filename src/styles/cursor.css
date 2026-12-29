@@ -94,3 +94,13 @@
   translate: -50% -50%;
   animation: cursor-ripple 0.5s ease-out forwards;
 }
+
+/* Elements with data-cursor draw their own cursor behind their content
+   (see .hero-employment-link)
+   so hide this one */
+.cursor-layer--cubiko {
+  & .cursor-dot,
+  & .cursor-ring {
+    opacity: 0;
+  }
+}

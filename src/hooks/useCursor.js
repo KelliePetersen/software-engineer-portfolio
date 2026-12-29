@@ -34,11 +34,22 @@ export default function useCursor() {
     let ringY = 0
     let visible = false
     let rafId // cleanup for requestAnimationFrame
+    let customEl = null
+
+    // A [data-cursor] element draws its own cursor (behind its content)
+    // so it needs the pointer in its coordinates
+    function trackCustom() {
+      if (!customEl) return
+      const rect = customEl.getBoundingClientRect()
+      customEl.style.setProperty('--cursor-x', `${mouseX - rect.left}px`)
+      customEl.style.setProperty('--cursor-y', `${mouseY - rect.top}px`)
+    }
 
     function onMouseMove(e) {
       mouseX = e.clientX
       mouseY = e.clientY
       dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`
+      trackCustom()
       if (!visible) {
         visible = true
         cursorLayer.classList.add('cursor-layer--visible')
@@ -52,12 +63,22 @@ export default function useCursor() {
         dot.classList.add('cursor-dot--hover')
         ring.classList.add('cursor-ring--hover')
       }
+      customEl = e.target.closest('[data-cursor]')
+      if (customEl) {
+        cursorLayer.classList.add(`cursor-layer--${customEl.dataset.cursor}`)
+        trackCustom()
+      }
     }
 
     function onMouseOut(e) {
       if (e.target.closest(HOVER_SELECTORS)) {
         dot.classList.remove('cursor-dot--hover')
         ring.classList.remove('cursor-ring--hover')
+      }
+      const left = e.target.closest('[data-cursor]')
+      if (left && !left.contains(e.relatedTarget)) {
+        cursorLayer.classList.remove(`cursor-layer--${left.dataset.cursor}`)
+        customEl = null
       }
     }
 
