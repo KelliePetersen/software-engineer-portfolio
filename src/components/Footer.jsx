@@ -12,6 +12,8 @@ function Footer() {
       <div className="footer-contact-links">
         <a
           className="footer-contact-link"
+          data-magnetic="0.2"
+          data-magnetic-reach="20"
           href="mailto:hello@kelliepetersen.com"
           aria-label="Email address of Kellie Petersen"
         >
@@ -20,6 +22,8 @@ function Footer() {
         </a>
         <a
           className="footer-contact-link"
+          data-magnetic="0.2"
+          data-magnetic-reach="20"
           href="https://www.linkedin.com/in/kelliepetersen/"
           target="_blank"
           rel="noreferrer"
@@ -30,6 +34,8 @@ function Footer() {
         </a>
         <a
           className="footer-contact-link"
+          data-magnetic="0.2"
+          data-magnetic-reach="20"
           href="https://www.github.com/kelliepetersen/"
           target="_blank"
           rel="noreferrer"
@@ -40,6 +46,8 @@ function Footer() {
         </a>
         <a
           className="footer-contact-link"
+          data-magnetic="0.2"
+          data-magnetic-reach="20"
           href="https://www.gitlab.com/kelliepetersen/"
           target="_blank"
           rel="noreferrer"
@@ -50,6 +58,8 @@ function Footer() {
         </a>
         <a
           className="footer-contact-link"
+          data-magnetic="0.2"
+          data-magnetic-reach="20"
           href="https://kellie.sh/"
           target="_blank"
           rel="noreferrer"

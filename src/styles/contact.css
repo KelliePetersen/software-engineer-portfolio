@@ -163,18 +163,27 @@
   justify-content: center;
   gap: 1rem;
   margin-right: 3rem;
+  /* scale rather than transform, which the magnetic pull uses */
   transition:
-    transform 0.25s,
+    scale 0.25s,
     box-shadow 0.25s;
 
   &:hover {
-    transform: scale(1.06);
+    scale: 1.06;
     box-shadow: 5px 10px 30px 10px var(--btn-shadow-hover);
   }
 
   &:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 4px;
+  }
+
+  /* The contents move a little further than the circle, for depth */
+  & > * {
+    transform: translate(
+      calc(var(--magnet-x, 0px) * 0.4),
+      calc(var(--magnet-y, 0px) * 0.4)
+    );
   }
 
   svg {

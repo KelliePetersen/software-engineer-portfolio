@@ -10,7 +10,12 @@ import ContactForm from './ContactForm'
 
 function ContactButton({ onClick }) {
   return (
-    <button className="contact-btn" onClick={onClick}>
+    <button
+      className="contact-btn"
+      onClick={onClick}
+      data-magnetic="0.12"
+      data-magnetic-reach="50"
+    >
       <MessageSquareIcon />
       <span>Contact Me</span>
     </button>

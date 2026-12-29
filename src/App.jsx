@@ -6,10 +6,12 @@ import Footer from './components/Footer'
 import MatterBackground from './components/MatterBackground'
 import useTheme from './hooks/useTheme'
 import useCursor from './hooks/useCursor'
+import useMagnetic from './hooks/useMagnetic'
 
 function App() {
   const { theme, toggleTheme } = useTheme()
   useCursor()
+  useMagnetic()
   const matterRef = useRef(null)
 
   function handleSpawnCircle() {
