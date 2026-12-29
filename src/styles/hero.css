@@ -106,7 +106,7 @@
     display: block;
     width: 40px;
     height: 8px;
-    background: var(--cubiko);
+    background: var(--cubiko-bright);
     /* Wave pattern */
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 0 42 8'%3E%3Cpath d='M0 4Q3.33 .5 6.67 4T13.33 4T20 4T26.67 4T33.33 4T40 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
       center / contain no-repeat;
@@ -117,6 +117,9 @@
 .hero-employment-link {
   position: relative;
   isolation: isolate;
+  /* Padding and negative margins to increase clickable area */
+  padding: 0.5em 1.9em 0.5em 0.4em;
+  margin: -0.5em -1.9em -0.5em -0.4em;
   color: var(--cubiko);
   transition: text-shadow 0.15s;
 
@@ -131,7 +134,7 @@
     height: 87px;
     translate: -50% -50%;
     z-index: -1;
-    background: var(--cubiko);
+    background: var(--cubiko-bright);
     mask: url('../assets/cubiko-logo.svg?inline') center / contain no-repeat;
     opacity: 0;
     pointer-events: none;
@@ -159,7 +162,7 @@
 
   & svg {
     position: absolute;
-    left: calc(100% + 0.35em);
+    left: calc(100% - 1.55em);
     top: 50%;
     width: 1.15em;
     height: 1.15em;
