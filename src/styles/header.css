@@ -17,22 +17,32 @@
 }
 
 .theme-toggle {
-  background: none;
-  border: none;
   cursor: pointer;
-  color: inherit;
-  padding: 0.25rem;
-  display: flex;
-  align-items: center;
-  opacity: 0.7;
-  transition: opacity 0.2s;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  background: var(--tertiary);
+  color: var(--primary);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 3px 3px 0 0 var(--primary);
+  transition:
+    box-shadow 0.15s,
+    translate 0.15s;
 
   &:hover {
-    opacity: 1;
+    box-shadow: 0 0 0 0 var(--primary);
+    translate: 3px 3px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
   }
 
   & svg {
-    width: 1rem;
-    height: 1rem;
+    width: 1.1rem;
+    height: 1.1rem;
   }
 }
