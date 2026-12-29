@@ -30,22 +30,27 @@
   position: absolute;
   top: 0;
   left: 0;
+  box-sizing: border-box;
   width: 8px;
   height: 8px;
-  background: var(--primary);
+  /* A border rather than a fill, so on hover it can open out into a ring */
+  border: 4px solid var(--primary);
   border-radius: 50%;
   pointer-events: none;
   translate: -50% -50%;
   transition:
-    width 0.15s ease,
-    height 0.15s ease,
+    width 0.2s ease-out,
+    height 0.2s ease-out,
+    border-width 0.2s ease-out,
     opacity 0.15s ease;
 }
 
-.cursor-dot--hover {
-  width: 24px;
-  height: 24px;
-  opacity: 0.5;
+/* On hover the dot opens out into a ring and takes the outer ring's place, so the target stays clear and the ring sits
+   right on the pointer. Scoped under .cursor-layer to outrank .cursor-layer--visible's opacity */
+.cursor-layer .cursor-dot--hover {
+  width: 52px;
+  height: 52px;
+  border-width: 2.5px;
 }
 
 .cursor-ring {
@@ -65,10 +70,15 @@
     opacity 0.15s ease;
 }
 
-.cursor-ring--hover {
+.cursor-layer .cursor-ring--hover {
   width: 52px;
   height: 52px;
-  opacity: 0.25;
+  opacity: 0;
+  /* Hidden only once the dot has reached it, so the swap isn't visible */
+  transition:
+    width 0.2s ease-out,
+    height 0.2s ease-out,
+    opacity 0s linear 0.2s;
 }
 
 @keyframes cursor-ripple {
