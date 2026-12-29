@@ -2,7 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.png" />
+    <!-- Sets the saved/system theme before the page paints, so no flash of wrong theme -->
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme-preference') ??
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      } catch {}
+    </script>
+    <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -10,7 +18,20 @@
       rel="stylesheet"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kellie Petersen | Fullstack Engineer</title>
+    <title>Kellie Petersen | Software Engineer</title>
+    <meta name="description" content="Kellie Petersen is a software engineer with %EXPERIENCE%+ years building websites and applications in React, TypeScript and Clojure. Currently at Cubiko." />
+    <link rel="canonical" href="https://kelliepetersen.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kelliepetersen.com/" />
+    <meta property="og:title" content="Kellie Petersen | Software Engineer" />
+    <meta property="og:description" content="Kellie Petersen is a software engineer with %EXPERIENCE%+ years building websites and applications in React, TypeScript and Clojure. Currently at Cubiko." />
+    <meta property="og:image" content="https://kelliepetersen.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kellie Petersen, software engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- The same @id and url as kellie.sh so search engines read both sites as one person -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://kelliepetersen.com/#person","name":"Kellie Petersen","url":"https://kelliepetersen.com/","jobTitle":"Software engineer","description":"Kellie Petersen is a software engineer with %EXPERIENCE%+ years building websites and applications in React, TypeScript and Clojure. Currently at Cubiko.","knowsAbout":["React","TypeScript","Clojure","JavaScript","Web development"],"worksFor":{"@type":"Organization","name":"Cubiko"},"sameAs":["https://www.linkedin.com/in/kelliepetersen/","https://github.com/KelliePetersen","https://gitlab.com/kelliepetersen","https://kellie.sh/"]}</script>
   </head>
   <body>
     <form name="contact" netlify hidden>

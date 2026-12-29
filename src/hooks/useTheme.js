@@ -12,6 +12,7 @@ function applyTheme(theme) {
 
 export default function useTheme() {
   const [theme, setTheme] = useState(() => {
+    if (typeof window === 'undefined') return 'light'
     const saved = localStorage.getItem(STORAGE_KEY)
     return saved ?? getSystemTheme()
   })

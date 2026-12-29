@@ -2,6 +2,7 @@ import EmailIcon from './icons/EmailIcon'
 import LinkedInIcon from './icons/LinkedInIcon'
 import GitHubIcon from './icons/GitHubIcon'
 import GitLabIcon from './icons/GitLabIcon'
+import TerminalIcon from './icons/TerminalIcon'
 
 function Footer() {
   const currentYear = new Date().getFullYear()
@@ -46,6 +47,16 @@ function Footer() {
         >
           <GitLabIcon />
           <span>GitLab</span>
+        </a>
+        <a
+          className="footer-contact-link"
+          href="https://kellie.sh/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="kellie.sh, Kellie Petersen's terminal-style website"
+        >
+          <TerminalIcon />
+          <span>kellie.sh</span>
         </a>
       </div>
       <span className="footer-copyright">

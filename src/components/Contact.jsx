@@ -4,6 +4,7 @@ import EmailIcon from './icons/EmailIcon'
 import LinkedInIcon from './icons/LinkedInIcon'
 import GitHubIcon from './icons/GitHubIcon'
 import GitLabIcon from './icons/GitLabIcon'
+import TerminalIcon from './icons/TerminalIcon'
 import MessageSquareIcon from './icons/MessageSquareIcon'
 import ContactForm from './ContactForm'
 
@@ -78,6 +79,15 @@ function ContactDialog({ dialogRef, onClose }) {
             >
               <GitLabIcon />
               <span>gitlab.com/kelliepetersen</span>
+            </a>
+            <a
+              className="contact-dialog-link"
+              href="https://kellie.sh/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <TerminalIcon />
+              <span>kellie.sh</span>
             </a>
           </div>
           <ContactForm closeModal={onClose} />

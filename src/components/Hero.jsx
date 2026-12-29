@@ -1,7 +1,8 @@
 import Contact from './Contact'
+import { yearsOfExperience } from '../experience'
 
 function Hero({ onSpawnCircle, onSpawnParenthesis }) {
-  const experience = new Date().getFullYear() - 2018
+  const experience = yearsOfExperience()
 
   return (
     <div className="hero">
