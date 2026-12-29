@@ -112,6 +112,23 @@
       center / contain no-repeat;
     margin-right: 0.7rem;
   }
+
+  /* Repeat the wave so it appears to flow */
+  &:has(.hero-employment-link:is(:hover, :focus-visible, :active))::before {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.333 8'%3E%3Cpath d='M-6.667 4Q-3.333 7.5 0 4T6.667 4T13.333 4T20 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")
+      0.952px center / 12.698px 7.619px repeat-x;
+    animation: wave-flow 0.9s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes wave-flow {
+  to {
+    mask-position: -11.746px center;
+  }
 }
 
 .hero-employment-link {
