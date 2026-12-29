@@ -105,8 +105,11 @@
     content: '';
     display: block;
     width: 40px;
-    height: 2px;
-    background: var(--primary);
+    height: 8px;
+    background: var(--cubiko);
+    /* Wave pattern */
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 0 42 8'%3E%3Cpath d='M0 4Q3.33 .5 6.67 4T13.33 4T20 4T26.67 4T33.33 4T40 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
     margin-right: 0.7rem;
   }
 }
