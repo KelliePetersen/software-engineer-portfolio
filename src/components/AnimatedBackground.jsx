@@ -62,7 +62,7 @@ function blend(from, to, t, alpha) {
 function drawDots(ctx, { width, height, time, pointer, colors }) {
   const gap = 26
   const reach = 170
-  const baseAlpha = colors.dark ? 0.13 : 0.16
+  const baseAlpha = colors.dark ? 0.07 : 0.16
   for (let y = gap / 2; y < height; y += gap) {
     for (let x = gap / 2; x < width; x += gap) {
       const dx = x - pointer.x
