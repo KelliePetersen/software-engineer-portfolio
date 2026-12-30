@@ -15,7 +15,11 @@ function ContactForm({ onClose }) {
     e.preventDefault()
     setStatus('sending')
     try {
-      const body = new URLSearchParams({ 'form-name': 'contact', ...fields })
+      const body = new URLSearchParams({
+        'form-name': 'contact',
+        'bot-field': e.currentTarget.elements['bot-field'].value,
+        ...fields,
+      })
       const res = await fetch('/', { method: 'POST', body })
       if (!res.ok) throw new Error(res.status)
       setStatus('sent')
@@ -45,8 +49,16 @@ function ContactForm({ onClose }) {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} name="contact" data-netlify="true">
+    <form className="contact-form" onSubmit={handleSubmit} name="contact" data-netlify="true" data-netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact" />
+      {/* A trap for bots, which fill in every field.
+          Netlify drops any submission where this has a value */}
+      <p className="contact-form-honeypot">
+        <label>
+          Don&apos;t fill this out if you&apos;re human:{' '}
+          <input name="bot-field" tabIndex={-1} autoComplete="off" />
+        </label>
+      </p>
       <div className="contact-form-field">
         <label className="screen-reader-only" htmlFor="contact-name">
           Name

@@ -54,7 +54,8 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://kelliepetersen.com/#person","name":"Kellie Petersen","url":"https://kelliepetersen.com/","jobTitle":"Software engineer","description":"Kellie Petersen is a software engineer with %EXPERIENCE%+ years building websites and applications in React, TypeScript and Clojure. Currently at Cubiko.","knowsAbout":["React","TypeScript","Clojure","JavaScript","Web development"],"worksFor":{"@type":"Organization","name":"Cubiko"},"sameAs":["https://www.linkedin.com/in/kelliepetersen/","https://github.com/KelliePetersen","https://gitlab.com/kelliepetersen","https://kellie.sh/"]}</script>
   </head>
   <body>
-    <form name="contact" netlify hidden>
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
       <input type="text" name="name" />
       <input type="email" name="email" />
       <textarea name="message"></textarea>
