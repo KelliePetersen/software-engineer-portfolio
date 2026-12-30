@@ -10,6 +10,26 @@
           (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       } catch {}
     </script>
+    <!-- Full page loads between pages (e.g. a click before the app's script has loaded) get the same transition as the app's own page changes.
+         The direction comes from where the visitor was, which the previous page saves as it goes. -->
+    <script>
+      addEventListener('pageswap', () => {
+        try {
+          sessionStorage.setItem('page-from', location.pathname)
+        } catch {}
+      })
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition) return
+        let from = null
+        try {
+          from = sessionStorage.getItem('page-from')
+        } catch {}
+        const isContact = (path) => /^\/contact(\.html)?\/?$/.test(path)
+        if (from === null || isContact(from) === isContact(location.pathname))
+          return e.viewTransition.skipTransition()
+        document.documentElement.dataset.navigation = isContact(location.pathname) ? 'forward' : 'back'
+      })
+    </script>
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
