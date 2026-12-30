@@ -1,0 +1,57 @@
+/* Moving between pages (see hooks/usePage.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+
+:root[data-navigation='forward'] {
+  &::view-transition-old(root) {
+    animation-name: page-sink;
+  }
+
+  &::view-transition-new(root) {
+    animation-name: page-sheet;
+  }
+}
+
+:root[data-navigation='back'] {
+  &::view-transition-old(root) {
+    z-index: 1;
+    animation-name: page-sheet;
+    animation-direction: reverse;
+  }
+
+  &::view-transition-new(root) {
+    animation-name: page-sink;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes page-sink {
+  to {
+    scale: 0.9;
+    opacity: 0.2;
+    filter: blur(4px);
+  }
+}
+
+@keyframes page-sheet {
+  from {
+    translate: 0 100vh;
+  }
+}
+
+.cursor-layer {
+  view-transition-name: cursor;
+}
+
+::view-transition-group(cursor),
+::view-transition-new(cursor) {
+  animation: none;
+}
+
+::view-transition-old(cursor) {
+  display: none;
+}

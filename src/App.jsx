@@ -1,51 +1,28 @@
-import { useRef, useState } from 'react'
 import './App.css'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Footer from './components/Footer'
-import MatterBackground from './components/MatterBackground'
-import AnimatedBackground from './components/AnimatedBackground'
+import HomePage from './components/HomePage'
+import ContactPage from './components/ContactPage'
 import useTheme from './hooks/useTheme'
 import useCursor from './hooks/useCursor'
 import useMagnetic from './hooks/useMagnetic'
+import usePage from './hooks/usePage'
 
-function App() {
+function App({ initialPage }) {
   const { theme, toggleTheme } = useTheme()
   useCursor()
   useMagnetic()
-  const matterRef = useRef(null)
-  const [background, setBackground] = useState('dots')
-
-  // The logo swaps the background and clears away matter.js shapes
-  function handleLogoClick() {
-    setBackground((current) => (current === 'dots' ? 'topography' : 'dots'))
-    matterRef.current?.clear()
-  }
-
-  function handleSpawnCircle() {
-    matterRef.current?.spawnCircle()
-  }
-
-  function handleSpawnParenthesis() {
-    matterRef.current?.spawnParenthesis()
-  }
+  const { page, navigate } = usePage(initialPage)
 
   return (
     <div className="app">
-      <AnimatedBackground variant={background} />
-      <MatterBackground ref={matterRef} />
-      <div className="wrapper">
-        <Header
+      {page === 'contact' ? (
+        <ContactPage
           theme={theme}
           toggleTheme={toggleTheme}
-          onLogoClick={handleLogoClick}
+          navigate={navigate}
         />
-        <Hero
-          onSpawnCircle={handleSpawnCircle}
-          onSpawnParenthesis={handleSpawnParenthesis}
-        />
-        <Footer />
-      </div>
+      ) : (
+        <HomePage theme={theme} toggleTheme={toggleTheme} navigate={navigate} />
+      )}
     </div>
   )
 }

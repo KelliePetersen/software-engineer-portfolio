@@ -6,17 +6,6 @@ const MatterBackground = forwardRef(function MatterBackground(_, ref) {
   const engineRef = useRef(null)
 
   useImperativeHandle(ref, () => ({
-    clear() {
-      const engine = engineRef.current
-      if (!engine) return
-      const shapes = Matter.Composite.allBodies(engine.world).filter(
-        (body) => !body.isStatic
-      )
-      Matter.Composite.remove(engine.world, shapes)
-      document.body.classList.remove('matter-dragging')
-      document.body.style.cursor = ''
-    },
-
     spawnCircle() {
       const engine = engineRef.current
       if (!engine) return

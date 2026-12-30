@@ -1,10 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { pageFromPath } from './pages'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <App initialPage={pageFromPath(window.location.pathname)} />
   </StrictMode>
 )
 

@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-const FADE_MS = 250
-
 const permutation = new Uint8Array(512)
 {
   const p = [...Array(256).keys()]
@@ -212,8 +210,6 @@ const VARIANTS = { dots: drawDots, topography: drawTopography }
 
 function AnimatedBackground({ variant }) {
   const canvasRef = useRef(null)
-  const variantRef = useRef(variant)
-  const redrawRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -249,7 +245,7 @@ function AnimatedBackground({ variant }) {
 
     function draw(time) {
       ctx.clearRect(0, 0, width, height)
-      VARIANTS[variantRef.current](ctx, {
+      VARIANTS[variant](ctx, {
         width,
         height,
         time,
@@ -259,11 +255,9 @@ function AnimatedBackground({ variant }) {
     }
 
     function frame(now) {
-      // Nothing behind an open dialog should react
-      const active = target.active && !document.querySelector('dialog[open]')
       pointer.x += (target.x - pointer.x) * 0.12
       pointer.y += (target.y - pointer.y) * 0.12
-      pointer.strength += ((active ? 1 : 0) - pointer.strength) * 0.06
+      pointer.strength += ((target.active ? 1 : 0) - pointer.strength) * 0.06
       draw((now - start) / 1000)
       rafId = requestAnimationFrame(frame)
     }
@@ -293,7 +287,6 @@ function AnimatedBackground({ variant }) {
 
     readColors()
     resize()
-    redrawRef.current = redraw
     if (animate) rafId = requestAnimationFrame(frame)
     else draw(0)
 
@@ -320,24 +313,7 @@ function AnimatedBackground({ variant }) {
         'pointerleave',
         onPointerLeave
       )
-      redrawRef.current = null
     }
-  }, [])
-
-  // Fade out, swap the drawing, fade back in
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (variantRef.current === variant) {
-      canvas.style.opacity = ''
-      return
-    }
-    canvas.style.opacity = '0'
-    const id = setTimeout(() => {
-      variantRef.current = variant
-      redrawRef.current?.()
-      canvas.style.opacity = ''
-    }, FADE_MS)
-    return () => clearTimeout(id)
   }, [variant])
 
   return (

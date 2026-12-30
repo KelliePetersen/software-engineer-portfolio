@@ -3,7 +3,7 @@ import SendIcon from './icons/SendIcon'
 
 const INITIAL_STATE = { name: '', email: '', message: '' }
 
-function ContactForm({ closeModal }) {
+function ContactForm({ onClose }) {
   const [fields, setFields] = useState(INITIAL_STATE)
   const [status, setStatus] = useState(null) // null | 'sending' | 'sent' | 'error'
 
@@ -36,8 +36,8 @@ function ContactForm({ closeModal }) {
           >
             Send more
           </button>
-          <button className="contact-form-btn" onClick={closeModal}>
-            Close
+          <button className="contact-form-btn" onClick={onClose}>
+            Back home
           </button>
         </div>
       </div>

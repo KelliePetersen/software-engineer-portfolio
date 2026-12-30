@@ -1,11 +1,11 @@
 import { useRef } from 'react'
-import Contact from './Contact'
+import ContactButton from './ContactButton'
 import WaveText from './WaveText'
 import useLetterHop from '../hooks/useLetterHop'
 import ExternalLinkIcon from './icons/ExternalLinkIcon'
 import { yearsOfExperience } from '../experience'
 
-function Hero({ onSpawnCircle, onSpawnParenthesis }) {
+function Hero({ navigate, onSpawnCircle, onSpawnParenthesis }) {
   const experience = yearsOfExperience()
   const titleRef = useRef(null)
   useLetterHop(titleRef)
@@ -61,7 +61,7 @@ function Hero({ onSpawnCircle, onSpawnParenthesis }) {
           </div>
         </div>
       </div>
-      <Contact />
+      <ContactButton navigate={navigate} />
     </div>
   )
 }

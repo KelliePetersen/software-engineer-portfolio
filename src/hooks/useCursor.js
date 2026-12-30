@@ -92,27 +92,6 @@ export default function useCursor() {
       })
     }
 
-    // Adds the cursor back to the top layer when a dialog is opened
-    // MutationObserver is more reliable than simply toggling on dialog.open across browsers
-    // (e.g. Firefox toggles before the dialog is on the top layer)
-    const observer = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        if (
-          mutation.target.tagName === 'DIALOG' &&
-          mutation.target.hasAttribute('open')
-        ) {
-          cursorLayer.hidePopover()
-          cursorLayer.showPopover()
-          break
-        }
-      }
-    })
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ['open'],
-      subtree: true,
-    })
-
     function animate() {
       ringX += (mouseX - ringX) * 0.12
       ringY += (mouseY - ringY) * 0.12
@@ -133,7 +112,6 @@ export default function useCursor() {
       document.removeEventListener('mouseover', onMouseOver)
       document.removeEventListener('mouseout', onMouseOut)
       document.removeEventListener('click', onClick)
-      observer.disconnect()
       cancelAnimationFrame(rafId)
       cursorLayer.remove()
     }

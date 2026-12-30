@@ -18,8 +18,6 @@ export default function useMagnetic() {
 
     function frame() {
       rafId = null
-      // Nothing behind an open dialog should react
-      const active = pointer && !document.querySelector('dialog[open]')
       let moving = false
 
       for (const el of document.querySelectorAll('[data-magnetic]')) {
@@ -29,7 +27,7 @@ export default function useMagnetic() {
         let targetX = 0
         let targetY = 0
 
-        if (active) {
+        if (pointer) {
           const dx = pointer.x - (rect.left - offset.x + rect.width / 2)
           const dy = pointer.y - (rect.top - offset.y + rect.height / 2)
           const outside = Math.hypot(
