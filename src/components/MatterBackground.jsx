@@ -6,6 +6,17 @@ const MatterBackground = forwardRef(function MatterBackground(_, ref) {
   const engineRef = useRef(null)
 
   useImperativeHandle(ref, () => ({
+    clear() {
+      const engine = engineRef.current
+      if (!engine) return
+      const shapes = Matter.Composite.allBodies(engine.world).filter(
+        (body) => !body.isStatic
+      )
+      Matter.Composite.remove(engine.world, shapes)
+      document.body.classList.remove('matter-dragging')
+      document.body.style.cursor = ''
+    },
+
     spawnCircle() {
       const engine = engineRef.current
       if (!engine) return
@@ -45,12 +56,22 @@ const MatterBackground = forwardRef(function MatterBackground(_, ref) {
       const fontSize = 36 + Math.random() * 28
       const x = fontSize + Math.random() * (window.innerWidth - fontSize * 2)
 
-      const body = Matter.Bodies.rectangle(x, -fontSize, fontSize * 0.4, fontSize * 1.2, {
-        restitution: 0.5,
-        friction: 0.15,
-        frictionAir: 0.01,
-        render: { fillStyle: 'transparent', strokeStyle: 'transparent', lineWidth: 0 },
-      })
+      const body = Matter.Bodies.rectangle(
+        x,
+        -fontSize,
+        fontSize * 0.4,
+        fontSize * 1.2,
+        {
+          restitution: 0.5,
+          friction: 0.15,
+          frictionAir: 0.01,
+          render: {
+            fillStyle: 'transparent',
+            strokeStyle: 'transparent',
+            lineWidth: 0,
+          },
+        }
+      )
       body._colorKey = colorKey
       body._color = color
       body._char = char

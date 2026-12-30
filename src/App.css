@@ -1,6 +1,7 @@
 @import './styles/reset.css';
 @import './styles/global.css';
 @import './styles/cursor.css';
+@import './styles/background.css';
 @import './styles/matter.css';
 @import './styles/header.css';
 @import './styles/hero.css';

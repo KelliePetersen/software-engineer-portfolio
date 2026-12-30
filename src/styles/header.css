@@ -12,6 +12,11 @@
 
 .header-logo {
   display: inline-block;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
   font-weight: 900;
   font-size: 1rem;
   letter-spacing: 0.04em;
