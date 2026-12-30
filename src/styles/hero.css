@@ -49,8 +49,51 @@
   margin-bottom: 2rem;
 }
 
-.hero-title .wave-text > span {
-  translate: 0 calc(var(--near, 0) * -0.06em);
+.hero-title .wave-text > span.is-hopping {
+  transform-origin: 50% 100%;
+  animation: title-hop 0.65s;
+}
+
+@keyframes title-hop {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+    animation-timing-function: ease-out;
+  }
+  12% {
+    translate: 0 0;
+    scale: 1.08 0.88;
+    animation-timing-function: ease-out;
+  }
+  30% {
+    translate: 0 -0.1em;
+    scale: 0.94 1.08;
+    animation-timing-function: ease-out;
+  }
+  45% {
+    translate: 0 -0.15em;
+    scale: 1 1;
+    animation-timing-function: ease-in;
+  }
+  62% {
+    translate: 0 0;
+    scale: 0.95 1.06;
+    animation-timing-function: ease-out;
+  }
+  72% {
+    translate: 0 0;
+    scale: 1.12 0.84;
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    translate: 0 0;
+    scale: 0.97 1.03;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
 }
 
 .hero-subheading-wrapper {

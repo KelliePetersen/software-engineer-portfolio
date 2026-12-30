@@ -1,14 +1,14 @@
 import { useRef } from 'react'
 import Contact from './Contact'
 import WaveText from './WaveText'
-import useLetterProximity from '../hooks/useLetterProximity'
+import useLetterHop from '../hooks/useLetterHop'
 import ExternalLinkIcon from './icons/ExternalLinkIcon'
 import { yearsOfExperience } from '../experience'
 
 function Hero({ onSpawnCircle, onSpawnParenthesis }) {
   const experience = yearsOfExperience()
   const titleRef = useRef(null)
-  useLetterProximity(titleRef)
+  useLetterHop(titleRef)
 
   return (
     <div className="hero">
