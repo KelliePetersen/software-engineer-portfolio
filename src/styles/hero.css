@@ -49,6 +49,10 @@
   margin-bottom: 2rem;
 }
 
+.hero-title .wave-text > span {
+  translate: 0 calc(var(--near, 0) * -0.06em);
+}
+
 .hero-subheading-wrapper {
   display: flex;
   justify-content: space-between;

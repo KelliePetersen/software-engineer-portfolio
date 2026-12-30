@@ -1,9 +1,14 @@
+import { useRef } from 'react'
 import Contact from './Contact'
+import WaveText from './WaveText'
+import useLetterProximity from '../hooks/useLetterProximity'
 import ExternalLinkIcon from './icons/ExternalLinkIcon'
 import { yearsOfExperience } from '../experience'
 
 function Hero({ onSpawnCircle, onSpawnParenthesis }) {
   const experience = yearsOfExperience()
+  const titleRef = useRef(null)
+  useLetterProximity(titleRef)
 
   return (
     <div className="hero">
@@ -18,8 +23,8 @@ function Hero({ onSpawnCircle, onSpawnParenthesis }) {
         <p className="hero-tagline">
           {experience}+ Years Crafting Engaging Websites and Applications
         </p>
-        <h1 className="hero-title">
-          Kellie <br /> Petersen
+        <h1 className="hero-title" ref={titleRef} aria-label="Kellie Petersen">
+          <WaveText>Kellie</WaveText> <br /> <WaveText>Petersen</WaveText>
         </h1>
         <div className="hero-subheading-wrapper">
           <p className="hero-desc">
