@@ -92,6 +92,71 @@
   }
 }
 
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.5rem;
+
+  & .contact-link {
+    margin-top: 0;
+  }
+}
+
+.copy-btn {
+  display: inline-flex;
+  padding: 0.35rem;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+
+  &:hover,
+  &:focus-visible,
+  &[data-status='copied'] {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.copy-status {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+
+  &:not(:empty) {
+    animation: copy-status-in 0.2s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@keyframes copy-status-in {
+  from {
+    opacity: 0;
+    translate: -0.25rem 0;
+  }
+}
+
 /* === Contact Button === */
 
 .contact-btn {

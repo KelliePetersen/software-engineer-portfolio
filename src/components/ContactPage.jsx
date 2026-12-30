@@ -6,6 +6,7 @@ import TerminalIcon from './icons/TerminalIcon'
 import AnimatedBackground from './AnimatedBackground'
 import Header from './Header'
 import ContactForm from './ContactForm'
+import CopyButton from './CopyButton'
 import { navigateOnClick } from '../hooks/usePage'
 
 function ContactPage({ theme, toggleTheme, navigate }) {
@@ -29,15 +30,21 @@ function ContactPage({ theme, toggleTheme, navigate }) {
                   Message me here directly, or contact me through one of the
                   links below, and I&apos;ll get back to you soon. Thank you!
                 </p>
-                <a
-                  className="contact-link"
-                  href="mailto:hello@kelliepetersen.com"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <EmailIcon />
-                  <span>hello@kelliepetersen.com</span>
-                </a>
+                <div className="contact-email">
+                  <a
+                    className="contact-link"
+                    href="mailto:hello@kelliepetersen.com"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <EmailIcon />
+                    <span>hello@kelliepetersen.com</span>
+                  </a>
+                  <CopyButton
+                    text="hello@kelliepetersen.com"
+                    label="Copy email address"
+                  />
+                </div>
                 <a
                   className="contact-link"
                   href="https://www.linkedin.com/in/kelliepetersen/"
