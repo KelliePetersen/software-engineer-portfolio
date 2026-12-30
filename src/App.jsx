@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import './App.css'
 import HomePage from './components/HomePage'
 import ContactPage from './components/ContactPage'
+import NotFoundPage from './components/NotFoundPage'
 import MatterBackground from './components/MatterBackground'
 import useTheme from './hooks/useTheme'
 import useCursor from './hooks/useCursor'
@@ -26,9 +27,15 @@ function App({ initialPage }) {
 
   return (
     <div className="app">
-      <MatterBackground ref={matterRef} hidden={page === 'contact'} />
+      <MatterBackground ref={matterRef} hidden={page !== 'home'} />
       {page === 'contact' ? (
         <ContactPage
+          theme={theme}
+          toggleTheme={toggleTheme}
+          navigate={navigate}
+        />
+      ) : page === 'notFound' ? (
+        <NotFoundPage
           theme={theme}
           toggleTheme={toggleTheme}
           navigate={navigate}

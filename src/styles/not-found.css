@@ -1,0 +1,131 @@
+.not-found-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+
+  @media screen and (min-width: 768px) {
+    padding: 2rem 3rem;
+  }
+}
+
+.not-found-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 0 3rem;
+  text-align: center;
+}
+
+.not-found-eyebrow {
+  font-size: 0.825rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-medium);
+}
+
+.not-found-title {
+  font-family: Inter, sans-serif;
+  font-weight: 900;
+  font-size: clamp(6rem, 22vw, 16rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-shadow: var(--hero-title-shadow);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.not-found-desc {
+  max-width: 34ch;
+  margin: 1.5rem auto 2rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text-medium);
+}
+
+.not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  background: var(--tertiary);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--primary);
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    translate: 2px 2px;
+    box-shadow: 1px 1px 0 var(--primary);
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.not-found-pin {
+  position: fixed;
+  /* Keeps the label on screen when the window is narrow */
+  left: min(72%, calc(100% - 8rem));
+  top: 30%;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    translate: -50% -50%;
+    border-radius: 50%;
+  }
+
+  &::before {
+    background: var(--primary);
+  }
+
+  &::after {
+    border: 2px solid var(--primary);
+    animation: pin-ping 1.8s ease-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  span {
+    position: absolute;
+    left: 14px;
+    top: -7px;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+}
+
+@keyframes pin-ping {
+  to {
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+  }
+}

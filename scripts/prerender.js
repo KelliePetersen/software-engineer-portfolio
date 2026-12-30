@@ -2,6 +2,7 @@
 // before JavaScript runs. The browser then renders the app over it (src/main.jsx).
 // UPDATED: every page in src/pages.js gets its own file (home in dist/index.html, contact in dist/contact.html, which Netlify serves at
 // /contact), each with its own title, description and canonical URL.
+// UPDATED: a noindex page (the 404 page, in dist/404.html) gets a robots noindex tag in place of its canonical URL.
 import { readFile, rm, writeFile } from 'node:fs/promises'
 
 const SITE = 'https://kelliepetersen.com'
@@ -17,7 +18,7 @@ function replaceOnce(html, pattern, replacement) {
   return html.replace(pattern, replacement)
 }
 
-function withHead(html, { path, title, description }) {
+function withHead(html, { path, title, description, noindex }) {
   const url = `${SITE}${path}`
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`)
   html = replaceOnce(
@@ -25,7 +26,13 @@ function withHead(html, { path, title, description }) {
     /(<meta property="og:title" content=")[^"]*/,
     `$1${title}`
   )
-  html = replaceOnce(html, /(<link rel="canonical" href=")[^"]*/, `$1${url}`)
+  html = noindex
+    ? replaceOnce(
+        html,
+        /<link rel="canonical"[^>]*>/,
+        '<meta name="robots" content="noindex" />'
+      )
+    : replaceOnce(html, /(<link rel="canonical" href=")[^"]*/, `$1${url}`)
   html = replaceOnce(
     html,
     /(<meta property="og:url" content=")[^"]*/,
