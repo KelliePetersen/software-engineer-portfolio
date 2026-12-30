@@ -16,6 +16,8 @@ function Hero({ onSpawnCircle, onSpawnParenthesis }) {
         <button
           className="hero-badge-btn"
           onClick={onSpawnCircle}
+          data-magnetic="0.3"
+          data-magnetic-reach="40"
           aria-label="Spawn a falling circle to demonstrate my playful side to you"
         >
           SOFTWARE ENGINEER
@@ -32,11 +34,12 @@ function Hero({ onSpawnCircle, onSpawnParenthesis }) {
             <button
               className="hero-clojure-btn"
               onClick={onSpawnParenthesis}
+              data-magnetic="0.2"
+              data-magnetic-reach="20"
               aria-label="Spawn a falling parantheses"
             >
-              Clojure
+              <span className="hero-clojure-word">Clojure</span>.
             </button>
-            .
             <br />
             Interested in working with talented teams and building high-impact
             products that make a difference.
@@ -48,6 +51,8 @@ function Hero({ onSpawnCircle, onSpawnParenthesis }) {
               href="https://www.cubiko.com.au/"
               target="_blank"
               rel="noreferrer"
+              data-magnetic="0.2"
+              data-magnetic-reach="20"
               data-cursor="cubiko"
             >
               Cubiko

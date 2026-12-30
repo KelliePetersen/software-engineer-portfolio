@@ -120,9 +120,12 @@
   border: none;
   color: var(--primary);
   font-weight: 700;
+}
+
+.hero-clojure-word {
   border-bottom: 2px solid var(--primary);
 
-  &:hover {
+  .hero-clojure-btn:hover & {
     &::before,
     &::after {
       display: initial;
