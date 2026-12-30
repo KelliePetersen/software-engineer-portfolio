@@ -123,23 +123,37 @@
 }
 
 .hero-clojure-word {
-  border-bottom: 2px solid var(--primary);
-
-  .hero-clojure-btn:hover & {
-    &::before,
-    &::after {
-      display: initial;
-    }
+  &::before,
+  &::after {
+    display: inline-block;
+    max-width: 0;
+    opacity: 0;
+    transition:
+      max-width 0.35s ease,
+      opacity 0.35s ease;
   }
 
   &::before {
-    display: none;
     content: '(';
   }
 
   &::after {
-    display: none;
     content: ')';
+  }
+
+  .hero-clojure-btn:hover & {
+    &::before,
+    &::after {
+      max-width: 0.45em;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      transition: none;
+    }
   }
 }
 
