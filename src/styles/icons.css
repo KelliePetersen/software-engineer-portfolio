@@ -1,7 +1,8 @@
 /* Each link icon has its own hover animation */
 
 .icon-email,
-.icon-linkedin {
+.icon-linkedin,
+.icon-github {
   overflow: visible;
 }
 
@@ -43,110 +44,137 @@
   }
 }
 
-/* The dot on the i keeps hopping while hovered, and the stem gives under it each time it lands */
-.icon-linkedin-dot {
-  transform-origin: 4px 6px;
+/* The dot on the i pulses and sends out a ripple, like a notification, for as long as it's hovered */
+.icon-linkedin-dot,
+.icon-linkedin-ripple {
+  transform-origin: 4px 4px;
 }
 
-.icon-linkedin-stem {
-  transform-origin: 4px 21px;
+.icon-linkedin-ripple {
+  opacity: 0;
 }
 
 :is(a, button):is(:hover, :focus-visible) {
   & .icon-linkedin-dot {
-    animation: linkedin-dot-hop 0.9s infinite;
+    animation: linkedin-pulse 1.2s infinite;
   }
 
-  & .icon-linkedin-stem {
-    animation: linkedin-stem-give 0.9s infinite;
+  & .icon-linkedin-ripple {
+    animation: linkedin-ripple 1.2s ease-out infinite;
   }
 }
 
-@keyframes linkedin-dot-hop {
+@keyframes linkedin-pulse {
+  15% {
+    scale: 1.35;
+  }
+  35% {
+    scale: 1;
+  }
+}
+
+/* Grows the radius rather than scaling so the ring's line stays thin */
+@keyframes linkedin-ripple {
   0% {
-    translate: 0 0;
-    scale: 1 1;
-    animation-timing-function: ease-out;
+    r: 2px;
+    opacity: 0.9;
   }
-  10% {
-    translate: 0 0;
-    scale: 1.2 0.8;
-    animation-timing-function: ease-out;
-  }
-  30% {
-    translate: 0 -4px;
-    scale: 0.9 1.1;
-    animation-timing-function: ease-in;
-  }
-  47% {
-    translate: 0 0;
-    scale: 1.25 0.75;
-    animation-timing-function: ease-out;
-  }
-  57% {
-    scale: 0.95 1.05;
-  }
-  67%,
+  70%,
   100% {
-    translate: 0 0;
-    scale: 1 1;
+    r: 6.5px;
+    opacity: 0;
   }
 }
 
-@keyframes linkedin-stem-give {
-  0%,
-  45% {
-    scale: 1 1;
+/* A star pops out of the corner and floats away, like starring a repo */
+.icon-github-cat {
+  transform-origin: 12px 12px;
+}
+
+.icon-github-star {
+  stroke: var(--background);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  transform-origin: 20.5px 3px;
+  scale: 0;
+  opacity: 0;
+}
+
+:is(a, button):is(:hover, :focus-visible) {
+  & .icon-github-cat {
+    animation: github-nudge 0.5s;
   }
-  52% {
-    scale: 1.1 0.88;
+
+  & .icon-github-star {
+    animation: github-star 1s ease-out;
+  }
+}
+
+@keyframes github-nudge {
+  30% {
+    scale: 0.9;
   }
   60% {
-    scale: 0.97 1.03;
+    scale: 1.05;
   }
-  67%,
+}
+
+@keyframes github-star {
+  0% {
+    scale: 0;
+    opacity: 0;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  30% {
+    scale: 1.3;
+    opacity: 1;
+    rotate: 20deg;
+  }
+  50% {
+    scale: 1;
+    opacity: 1;
+  }
   100% {
-    scale: 1 1;
+    scale: 0.8;
+    opacity: 0;
+    translate: 2px -7px;
+    rotate: 60deg;
   }
 }
 
-/* The cat tilts its head */
-.icon-github {
-  transform-origin: 50% 90%;
+/* The fox empties to an outline, traces itself back in, then fills */
+.icon-gitlab-fox {
+  stroke: currentColor;
+  stroke-width: 0;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
 }
 
-:is(a, button):is(:hover, :focus-visible) .icon-github {
-  animation: github-tilt 0.7s ease-in-out;
+:is(a, button):is(:hover, :focus-visible) .icon-gitlab-fox {
+  animation: gitlab-redraw 1s ease-in-out;
 }
 
-@keyframes github-tilt {
-  20% {
-    rotate: -14deg;
+@keyframes gitlab-redraw {
+  0% {
+    fill-opacity: 0;
+    stroke-width: 1.6;
+    stroke-dashoffset: 1;
   }
-  45% {
-    rotate: 10deg;
-  }
-  70% {
-    rotate: -5deg;
+  65% {
+    fill-opacity: 0;
+    stroke-width: 1.6;
+    stroke-dashoffset: 0;
   }
   85% {
-    rotate: 2deg;
+    fill-opacity: 1;
+    stroke-width: 1.6;
+    stroke-dashoffset: 0;
   }
-}
-
-/* A shine goes across the gitlab icon */
-.icon-gitlab-shine {
-  fill: var(--background);
-  opacity: 0.6;
-}
-
-:is(a, button):is(:hover, :focus-visible) .icon-gitlab-shine {
-  animation: gitlab-shine 0.7s ease-in-out;
-}
-
-@keyframes gitlab-shine {
-  to {
-    translate: 34px 0;
+  100% {
+    fill-opacity: 1;
+    stroke-width: 0;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -210,9 +238,10 @@
   :is(a, button):is(:hover, :focus-visible)
     :is(
       .icon-linkedin-dot,
-      .icon-linkedin-stem,
-      .icon-github,
-      .icon-gitlab-shine,
+      .icon-linkedin-ripple,
+      .icon-github-cat,
+      .icon-github-star,
+      .icon-gitlab-fox,
       .icon-terminal-window,
       .icon-terminal-prompt,
       .icon-terminal-cursor
