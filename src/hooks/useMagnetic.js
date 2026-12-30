@@ -20,6 +20,9 @@ export default function useMagnetic() {
       rafId = null
       let moving = false
 
+      // Elements from a page that has been swapped out
+      for (const el of offsets.keys()) if (!el.isConnected) offsets.delete(el)
+
       for (const el of document.querySelectorAll('[data-magnetic]')) {
         const offset = offsets.get(el) ?? { x: 0, y: 0 }
         // The rect includes the current offset; take it back out to measure from where the element really sits

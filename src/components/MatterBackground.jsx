@@ -1,9 +1,18 @@
 import { useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
 import Matter from 'matter-js'
 
-const MatterBackground = forwardRef(function MatterBackground(_, ref) {
+// Body state set while pointing at or dragging a shape, which nothing else would clear
+function resetBody() {
+  document.body.classList.remove('matter-dragging')
+  document.body.style.cursor = ''
+}
+
+// hidden keeps the shapes but pauses them and stops them reacting to the pointer, for pages without them
+const MatterBackground = forwardRef(function MatterBackground({ hidden }, ref) {
   const canvasRef = useRef(null)
   const engineRef = useRef(null)
+  const sceneRef = useRef(null)
+  const hiddenRef = useRef(hidden)
 
   useImperativeHandle(ref, () => ({
     spawnCircle() {
@@ -167,6 +176,13 @@ const MatterBackground = forwardRef(function MatterBackground(_, ref) {
 
     Render.run(render)
     Runner.run(runner, engine)
+    sceneRef.current = {
+      engine,
+      render,
+      runner,
+      mouseConstraint,
+      running: true,
+    }
 
     // Clean up bodies that have settled far below the viewport
     const cleanupInterval = setInterval(() => {
@@ -179,6 +195,7 @@ const MatterBackground = forwardRef(function MatterBackground(_, ref) {
     }, 5000)
 
     function handleMouseMove(e) {
+      if (hiddenRef.current) return
       const bodies = Composite.allBodies(engine.world)
       const hits = Matter.Query.point(bodies, { x: e.clientX, y: e.clientY })
       const overBall = hits.some((b) => !b.isStatic)
@@ -229,10 +246,29 @@ const MatterBackground = forwardRef(function MatterBackground(_, ref) {
       Runner.stop(runner)
       Engine.clear(engine)
       render.textures = {}
+      sceneRef.current = null
+      resetBody()
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="matter-canvas" />
+  useEffect(() => {
+    hiddenRef.current = hidden
+    const scene = sceneRef.current
+    if (!scene || scene.running === !hidden) return
+    scene.running = !hidden
+    if (hidden) {
+      Matter.Render.stop(scene.render)
+      scene.runner.enabled = false
+      Matter.Composite.remove(scene.engine.world, scene.mouseConstraint)
+      resetBody()
+    } else {
+      Matter.Composite.add(scene.engine.world, scene.mouseConstraint)
+      scene.runner.enabled = true
+      Matter.Render.run(scene.render)
+    }
+  }, [hidden])
+
+  return <canvas ref={canvasRef} className="matter-canvas" hidden={hidden} />
 })
 
 export default MatterBackground

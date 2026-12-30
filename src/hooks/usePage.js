@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { PAGES, pageFromPath } from '../pages'
 
 // Which page is showing, and a way to move between pages without a reload
 export default function usePage(initialPage) {
   const [page, setPage] = useState(initialPage)
+  // Scroll positions by history entry. The browser can't restore these itself, as it would scroll before the page is swapped in.
+  const scrollRef = useRef(new Map())
 
-  const show = useCallback((next) => {
+  const show = useCallback((next, scrollY = 0) => {
     function update() {
       flushSync(() => setPage(next))
       document.title = PAGES[next].title
-      window.scrollTo(0, 0)
+      window.scrollTo(0, scrollY)
       // Keyboard and screen reader users land somewhere sensible rather than at the top of the document
       document
         .querySelector('[data-page-focus]')
@@ -28,15 +30,30 @@ export default function usePage(initialPage) {
   }, [])
 
   useEffect(() => {
-    const onPopState = () => show(pageFromPath(window.location.pathname))
+    const positions = scrollRef.current
+    window.history.scrollRestoration = 'manual'
+    if (!window.history.state?.key)
+      window.history.replaceState({ key: entryKey() }, '')
+
+    const onScroll = () =>
+      positions.set(window.history.state?.key, window.scrollY)
+    const onPopState = () =>
+      show(
+        pageFromPath(window.location.pathname),
+        positions.get(window.history.state?.key)
+      )
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('popstate', onPopState)
+    }
   }, [show])
 
   const navigate = useCallback(
     (next) => {
       if (pageFromPath(window.location.pathname) === next) return
-      window.history.pushState(null, '', PAGES[next].path)
+      window.history.pushState({ key: entryKey() }, '', PAGES[next].path)
       show(next)
     },
     [show]
@@ -45,7 +62,11 @@ export default function usePage(initialPage) {
   return { page, navigate }
 }
 
-// A click handler for a link to another page. 
+function entryKey() {
+  return Math.random().toString(36).slice(2)
+}
+
+// A click handler for a link to another page.
 // Modified clicks (new tab, new window) are left to the browser.
 export function navigateOnClick(navigate, page) {
   return (e) => {

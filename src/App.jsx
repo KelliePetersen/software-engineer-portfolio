@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import './App.css'
 import HomePage from './components/HomePage'
 import ContactPage from './components/ContactPage'
+import MatterBackground from './components/MatterBackground'
 import useTheme from './hooks/useTheme'
 import useCursor from './hooks/useCursor'
 import useMagnetic from './hooks/useMagnetic'
@@ -11,9 +13,20 @@ function App({ initialPage }) {
   useCursor()
   useMagnetic()
   const { page, navigate } = usePage(initialPage)
+  // Lives above the pages so the shapes are still there after a visit to the contact page
+  const matterRef = useRef(null)
+
+  function handleSpawnCircle() {
+    matterRef.current?.spawnCircle()
+  }
+
+  function handleSpawnParenthesis() {
+    matterRef.current?.spawnParenthesis()
+  }
 
   return (
     <div className="app">
+      <MatterBackground ref={matterRef} hidden={page === 'contact'} />
       {page === 'contact' ? (
         <ContactPage
           theme={theme}
@@ -21,7 +34,13 @@ function App({ initialPage }) {
           navigate={navigate}
         />
       ) : (
-        <HomePage theme={theme} toggleTheme={toggleTheme} navigate={navigate} />
+        <HomePage
+          theme={theme}
+          toggleTheme={toggleTheme}
+          navigate={navigate}
+          onSpawnCircle={handleSpawnCircle}
+          onSpawnParenthesis={handleSpawnParenthesis}
+        />
       )}
     </div>
   )
