@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SendIcon from './icons/SendIcon'
 
 const INITIAL_STATE = { name: '', email: '', message: '' }
 
@@ -101,11 +102,12 @@ function ContactForm({ closeModal }) {
       )}
 
       <button
-        className="contact-form-btn"
+        className="contact-form-btn contact-form-send"
         type="submit"
         disabled={status === 'sending'}
       >
         {status === 'sending' ? 'Sending…' : 'Send message'}
+        <SendIcon />
       </button>
     </form>
   )

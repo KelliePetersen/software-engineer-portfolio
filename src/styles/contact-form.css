@@ -76,6 +76,77 @@
   }
 }
 
+.contact-form-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  overflow: hidden;
+  transition:
+    translate 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+
+  & svg {
+    width: 1.35em;
+    height: 1.35em;
+    flex-shrink: 0;
+  }
+
+  &:is(:hover, :focus-visible):not(:disabled) {
+    opacity: 1;
+    translate: 0 -2px;
+    box-shadow: 0 8px 20px -6px var(--btn-shadow);
+  }
+
+  &:is(:hover, :focus-visible):not(:disabled) svg {
+    animation: send-fly 0.7s;
+  }
+
+  /* The plane keeps flying off while the message is on its way. */
+  &:disabled {
+    cursor: progress;
+
+    & svg {
+      animation: send-fly 1s infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:is(:hover, :focus-visible):not(:disabled) {
+      translate: none;
+    }
+
+    & svg,
+    &:disabled svg,
+    &:is(:hover, :focus-visible):not(:disabled) svg {
+      animation: none;
+    }
+  }
+}
+
+@keyframes send-fly {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  45% {
+    translate: 1.6em -1.6em;
+    opacity: 0;
+  }
+  46% {
+    translate: -1.6em 1.6em;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
 .contact-form-btn-secondary {
   background: #cccccc;
 }
