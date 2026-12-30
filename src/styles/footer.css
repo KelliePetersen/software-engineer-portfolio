@@ -32,18 +32,13 @@ footer {
     margin-right: 0.5rem;
   }
 
-  /* On hover the icon pops and the letters hop in turn */
+  /* On hover the letters hop in turn (the icon's own animation is in icons.css) */
   &:is(:hover, :focus-visible) {
-    & svg {
-      animation: icon-pop 0.5s ease-out;
-    }
-
     & .wave-text > span {
       animation: footer-letter-hop 0.45s ease-in-out calc(var(--i) * 35ms);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      & svg,
       & .wave-text > span {
         animation: none;
       }

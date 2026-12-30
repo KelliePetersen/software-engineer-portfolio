@@ -135,14 +135,6 @@
     height: 1.5rem;
   }
 
-  &:is(:hover, :focus-visible) svg {
-    animation: icon-pop 0.5s ease-out;
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
-  }
-
   & span {
     overflow: hidden;
     word-wrap: break-word;

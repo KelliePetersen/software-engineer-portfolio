@@ -1,5 +1,6 @@
 const EmailIcon = () => (
   <svg
+    className="icon-email"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -9,7 +10,7 @@ const EmailIcon = () => (
     aria-hidden="true"
   >
     <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="M2 7l10 7 10-7" />
+    <path className="icon-email-flap" d="M2.6 4.6 12 11l9.4-6.4" />
   </svg>
 )
 

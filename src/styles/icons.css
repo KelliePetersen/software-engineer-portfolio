@@ -1,0 +1,198 @@
+/* Each link icon has its own hover animation */
+
+.icon-email,
+.icon-linkedin {
+  overflow: visible;
+}
+
+/* The flap flips up from the top edge and stays open while hovered */
+.icon-email-flap {
+  transform-origin: 12px 4.6px;
+  transition: scale 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+:is(a, button):is(:hover, :focus-visible) .icon-email-flap {
+  scale: 1 -1;
+}
+
+/* The dot on the i keeps hopping while hovered, and the stem gives under it each time it lands */
+.icon-linkedin-dot {
+  transform-origin: 4px 6px;
+}
+
+.icon-linkedin-stem {
+  transform-origin: 4px 21px;
+}
+
+:is(a, button):is(:hover, :focus-visible) {
+  & .icon-linkedin-dot {
+    animation: linkedin-dot-hop 0.9s infinite;
+  }
+
+  & .icon-linkedin-stem {
+    animation: linkedin-stem-give 0.9s infinite;
+  }
+}
+
+@keyframes linkedin-dot-hop {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    translate: 0 0;
+    scale: 1.2 0.8;
+    animation-timing-function: ease-out;
+  }
+  30% {
+    translate: 0 -4px;
+    scale: 0.9 1.1;
+    animation-timing-function: ease-in;
+  }
+  47% {
+    translate: 0 0;
+    scale: 1.25 0.75;
+    animation-timing-function: ease-out;
+  }
+  57% {
+    scale: 0.95 1.05;
+  }
+  67%,
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+
+@keyframes linkedin-stem-give {
+  0%,
+  45% {
+    scale: 1 1;
+  }
+  52% {
+    scale: 1.1 0.88;
+  }
+  60% {
+    scale: 0.97 1.03;
+  }
+  67%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+/* The cat tilts its head */
+.icon-github {
+  transform-origin: 50% 90%;
+}
+
+:is(a, button):is(:hover, :focus-visible) .icon-github {
+  animation: github-tilt 0.7s ease-in-out;
+}
+
+@keyframes github-tilt {
+  20% {
+    rotate: -14deg;
+  }
+  45% {
+    rotate: 10deg;
+  }
+  70% {
+    rotate: -5deg;
+  }
+  85% {
+    rotate: 2deg;
+  }
+}
+
+/* A shine goes across the gitlab icon */
+.icon-gitlab-shine {
+  fill: var(--background);
+  opacity: 0.6;
+}
+
+:is(a, button):is(:hover, :focus-visible) .icon-gitlab-shine {
+  animation: gitlab-shine 0.7s ease-in-out;
+}
+
+@keyframes gitlab-shine {
+  to {
+    translate: 34px 0;
+  }
+}
+
+/* The window pops open and content appears, then blinks while hovered */
+.icon-terminal-window {
+  transform-origin: 12px 12px;
+}
+
+.icon-terminal-cursor {
+  transform-origin: 12px 15px;
+}
+
+:is(a, button):is(:hover, :focus-visible) {
+  & .icon-terminal-window {
+    animation: terminal-open 0.35s ease-out;
+  }
+
+  & .icon-terminal-prompt {
+    stroke-dasharray: 1;
+    animation: terminal-draw 0.25s ease-out 0.2s backwards;
+  }
+
+  & .icon-terminal-cursor {
+    animation:
+      terminal-type 0.45s steps(3, jump-start) 0.45s backwards,
+      terminal-blink 1s steps(1) 1.1s infinite;
+  }
+}
+
+@keyframes terminal-open {
+  0% {
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes terminal-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes terminal-type {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button):is(:hover, :focus-visible)
+    :is(
+      .icon-linkedin-dot,
+      .icon-linkedin-stem,
+      .icon-github,
+      .icon-gitlab-shine,
+      .icon-terminal-window,
+      .icon-terminal-prompt,
+      .icon-terminal-cursor
+    ) {
+    animation: none;
+  }
+
+  .icon-email-flap {
+    transition: none;
+  }
+}
