@@ -123,9 +123,16 @@
     box-shadow 0.15s,
     translate 0.15s;
 
-  &:hover {
+  &:active {
     box-shadow: 0 0 0 0 var(--primary);
     translate: 3px 3px;
+  }
+
+  @media (pointer: fine) {
+    &:hover {
+      box-shadow: 0 0 0 0 var(--primary);
+      translate: 3px 3px;
+    }
   }
 
   &:focus-visible {

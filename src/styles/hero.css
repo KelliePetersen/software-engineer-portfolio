@@ -26,12 +26,22 @@
     5px 5px 1px 1px var(--primary),
     0px 0px 5px 5px var(--hero-badge-shadow-soft);
 
-  &:hover {
+  &:active {
     box-shadow:
       0px 0px 1px 1px var(--primary),
       0px 0px 5px 5px var(--hero-badge-shadow-soft);
     background: var(--primary);
     color: var(--text-alt);
+  }
+
+  @media (pointer: fine) {
+    &:hover {
+      box-shadow:
+        0px 0px 1px 1px var(--primary),
+        0px 0px 5px 5px var(--hero-badge-shadow-soft);
+      background: var(--primary);
+      color: var(--text-alt);
+    }
   }
 }
 
