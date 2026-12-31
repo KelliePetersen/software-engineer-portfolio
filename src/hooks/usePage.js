@@ -8,7 +8,7 @@ export default function usePage(initialPage) {
   // Scroll positions by history entry. The browser can't restore these itself, as it would scroll before the page is swapped in.
   const scrollRef = useRef(new Map())
 
-  const show = useCallback((next, scrollY = 0) => {
+  const show = useCallback((next, scrollY = 0, { animate = true } = {}) => {
     function update() {
       flushSync(() => setPage(next))
       document.title = PAGES[next].title
@@ -22,6 +22,7 @@ export default function usePage(initialPage) {
     document.documentElement.dataset.navigation =
       next === 'contact' ? 'forward' : 'back'
     if (
+      !animate ||
       !document.startViewTransition ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     )
@@ -37,10 +38,12 @@ export default function usePage(initialPage) {
 
     const onScroll = () =>
       positions.set(window.history.state?.key, window.scrollY)
-    const onPopState = () =>
+    // A back or forward swipe on a phone already animates the change itself
+    const onPopState = (e) =>
       show(
         pageFromPath(window.location.pathname),
-        positions.get(window.history.state?.key)
+        positions.get(window.history.state?.key),
+        { animate: !e.hasUAVisualTransition }
       )
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('popstate', onPopState)
