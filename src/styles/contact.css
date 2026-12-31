@@ -58,6 +58,7 @@
   justify-content: space-between;
   align-items: flex-start;
   margin: 1rem 0 0 0.5rem;
+  container-type: inline-size;
 
   & > .contact-text {
     flex-grow: 999;
@@ -93,6 +94,7 @@
   line-height: 1.6;
   color: var(--text-medium);
   contain: inline-size;
+  max-width: max(32ch, (100% - 100cqi) * 100 + 100%);
   margin-bottom: 1rem;
 }
 
