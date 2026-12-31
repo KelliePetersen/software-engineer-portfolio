@@ -13,6 +13,7 @@
 
 .contact-page-main {
   flex: 1;
+  container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
@@ -20,15 +21,17 @@
 }
 
 .contact-card {
+  --card-padding-x: 2rem;
   max-width: 100%;
-  padding: 2rem;
+  padding: 2rem var(--card-padding-x);
   border-radius: 1rem;
   background: var(--background);
   color: var(--text);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
 
   @media screen and (min-width: 1300px) {
-    padding: 3rem 4rem 4rem;
+    --card-padding-x: 4rem;
+    padding: 3rem var(--card-padding-x) 4rem;
   }
 }
 
@@ -39,7 +42,9 @@
 }
 
 .contact-title {
-  font-size: clamp(1rem, 12vw, 9rem);
+  /* As big as fits on one line across the card */
+  font-size: min(9rem, (100cqi - 2 * var(--card-padding-x)) / 6.8);
+  white-space: nowrap;
 
   &:focus {
     outline: none;
@@ -53,10 +58,33 @@
   justify-content: space-between;
   align-items: flex-start;
   margin: 1rem 0 0 0.5rem;
+
+  & > .contact-text {
+    flex-grow: 999;
+  }
+
+  & > .contact-form {
+    flex-grow: 1;
+  }
 }
 
 .contact-text {
   max-width: 100%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+
+  /* Extra space under the description, but only when beside the form */
+  &::after {
+    content: '';
+    order: 1;
+    flex: 1 0 0;
+    max-height: 1.5rem;
+  }
+
+  & > :not(.contact-desc) {
+    order: 2;
+  }
 }
 
 .contact-desc {
@@ -64,8 +92,8 @@
   font-weight: 300;
   line-height: 1.6;
   color: var(--text-medium);
-  max-width: 32ch;
-  margin-bottom: 3rem;
+  contain: inline-size;
+  margin-bottom: 1rem;
 }
 
 .contact-link {
@@ -73,9 +101,13 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text);
+
+  @media screen and (min-width: 768px) {
+    font-size: 0.9rem;
+  }
 
   &:hover {
     color: var(--primary);
