@@ -165,25 +165,31 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 
+  /* Repeat the wave so it appears to flow */
   &::before {
     content: '';
     display: block;
     width: 40px;
     height: 8px;
     background: var(--cubiko-bright);
-    /* Wave pattern */
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 0 42 8'%3E%3Cpath d='M0 4Q3.33 .5 6.67 4T13.33 4T20 4T26.67 4T33.33 4T40 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
-      center / contain no-repeat;
-    margin-right: 0.7rem;
-  }
-
-  /* Repeat the wave so it appears to flow */
-  &:has(.hero-employment-link:is(:hover, :focus-visible, :active))::before {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13.333 8'%3E%3Cpath d='M-6.667 4Q-3.333 7.5 0 4T6.667 4T13.333 4T20 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")
       0.952px center / 12.698px 7.619px repeat-x;
+    margin-right: 0.7rem;
     animation: wave-flow 0.9s linear infinite;
 
     @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  /* Touch screens can't hover, so the wave flows all the time there */
+  @media (pointer: fine) {
+    &:not(
+        :has(.hero-employment-link:is(:hover, :focus-visible, :active))
+      )::before {
+      /* Wave pattern */
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 0 42 8'%3E%3Cpath d='M0 4Q3.33 .5 6.67 4T13.33 4T20 4T26.67 4T33.33 4T40 4' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+        center / contain no-repeat;
       animation: none;
     }
   }
@@ -247,16 +253,17 @@
     top: 50%;
     width: 1.15em;
     height: 1.15em;
-    translate: -0.25em -50%;
-    opacity: 0;
+    translate: 0 -50%;
     transition:
       opacity 0.15s,
       translate 0.15s;
   }
 
-  &:hover svg,
-  &:focus-visible svg {
-    opacity: 1;
-    translate: 0 -50%;
+  /* Shown all the time on touch screens */
+  @media (pointer: fine) {
+    &:not(:hover, :focus-visible) svg {
+      opacity: 0;
+      translate: -0.25em -50%;
+    }
   }
 }
